@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeStream | Afrobeats & Chill</title>
+  <link rel="stylesheet" href="styles.css">
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    header {
+      background: rgba(2, 6, 23, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: bold;
+      color: #38bdf8;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.92)),
+        url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 820px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      font-size: 1.08rem;
+      color: #cbd5e1;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn,
+    .btn-outline {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .btn {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    .btn:hover {
+      background: #0ea5e9;
+    }
+
+    .btn-outline {
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+    }
+
+    .btn-outline:hover {
+      background: #38bdf8;
+      color: #020617;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 70px 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: #38bdf8;
+    }
+
+    .section-text {
+      color: #cbd5e1;
+      max-width: 700px;
+    }
+
+    .music-grid,
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .music-card,
+    .category-card {
+      background: #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .music-card:hover,
+    .category-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .music-card img,
+    .category-card img {
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .card-content p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .player-box {
+      background: #1e293b;
+      border-radius: 18px;
+      padding: 32px;
+      color: #cbd5e1;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .player-box h3 {
+      margin-bottom: 15px;
+      color: #f8fafc;
+    }
+
+    .player-box audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .video-card {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .video-card iframe {
+      width: 100%;
+      height: 220px;
+      border: none;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .video-card h3 {
+      margin-bottom: 6px;
+    }
+
+    .video-card p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .chill-banner {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .chill-banner h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .chill-banner p {
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .chill-banner iframe {
+      width: 100%;
+      height: 260px;
+      border: none;
+      border-radius: 14px;
+    }
+
+    .about-box,
+    .contact-box {
+      background: #1e293b;
+      border-radius: 18px;
+      padding: 32px;
+      color: #cbd5e1;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      outline: none;
+    }
+
+    .contact-form button {
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: #020617;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background: #0ea5e9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      margin-top: 30px;
+      background: #020617;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .chill-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        padding: 16px 18px;
+      }
+
+      section {
+        padding: 55px 18px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<script src="script.js"></script>
+<body>
+ </html>
+  <header>
+    <nav>
+  <div class="logo">Vibe<span>Stream</span></div>
+
+<div class="search-box">
+  <span class="search-icon">🔍</span>
+  <input type="text" id="search" placeholder="Search music..." />
+</div>
+  <div class="menu-toggle">☰</div>
+
+  <ul class="nav-links">
+    ...
+  </ul>
+</nav>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#player">Player</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Stream Afrobeats, Chill Music, and Fresh Vibes</h1>
+    <p>
+      VibeStream brings together trending videos, relaxing sounds, and feel-good music in one clean and modern platform.
+    </p>
+    <div class="hero-buttons">
+      <a href="#music" class="btn">Start Listening</a>
+      <a href="#videos" class="btn-outline">Explore Videos</a>
+    </div>
+  </div>
+</section>
+
+  <section id="music">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Trending Music</h2>
+        <p class="section-text">Browse highlighted collections and featured music cards in a clean Spotify-inspired layout.</p>
+      </div>
+    </div>
+
+    <div class="music-grid">
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80" alt="Afrobeats playlist">
+        <div class="card-content">
+          <h3>Afrobeats Fire</h3>
+          <p>Trending vibes, dance-ready sounds, and energetic hits for everyday listening.</p>
+          <span class="tag">Top Playlist</span>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=900&q=80" alt="Chill playlist">
+        <div class="card-content">
+          <h3>Late Night Chill</h3>
+          <p>Relaxed sounds, smooth mood, and calm energy perfect for evenings and focus.</p>
+          <span class="tag">Chill Mix</span>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80" alt="Live session">
+        <div class="card-content">
+          <h3>Live Sessions</h3>
+          <p>Performance highlights, audience moments, and exciting stage experiences.</p>
+          <span class="tag">Live</span>
+        </div>
+      </div>
+
+      <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=900&q=80" alt="Weekend mix">
+        <div class="card-content">
+          <h3>Weekend Vibes</h3>
+          <p>A fresh mix of upbeat music for parties, relaxation, and feel-good moments.</p>
+          <span class="tag">Fresh Picks</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="player">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Music Player</h2>
+        <p class="section-text">You can use this section later for your own audio files or royalty-free tracks.</p>
+      </div>
+    </div>
+
+    <div class="player-box">
+      <h3>Now Playing: Add Your Track Later</h3>
+      <audio controls>
+        <source src="music/song1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+      <p style="margin-top: 15px;">
+        Put an MP3 file inside your <strong>music</strong> folder and rename it to <strong>song1.mp3</strong>, or change the filename in the code.
+      </p>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Featured Videos</h2>
+        <p class="section-text">Watch trending Afrobeats and chill music directly from the website.</p>
+      </div>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-card">
+        <iframe
+          width="100%"
+          height="220"
+          src="https://www.youtube.com/embed/5qap5aO4i9A"
+          allowfullscreen>
+        </iframe>
+        <h3>Chill Study Mix</h3>
+        <p>Relaxing music perfect for studying and late night vibes.</p>
+        <a href="https://www.youtube.com/watch?v=5qap5aO4i9A" target="_blank" class="btn-outline">
+          Watch on YouTube
+        </a>
+      </div>
+
+      <div class="video-card">
+        <iframe
+          width="100%"
+          height="220"
+          src="https://www.youtube.com/embed/kJQP7kiw5Fk"
+          allowfullscreen>
+        </iframe>
+        <h3>Trending Music Video</h3>
+        <p>A popular music video to keep your homepage active.</p>
+        <a href="https://www.youtube.com/watch?v=kJQP7kiw5Fk" target="_blank" class="btn-outline">
+          Watch on YouTube
+        </a>
+      </div>
+
+      <div class="video-card">
+        <iframe
+          width="100%"
+          height="220"
+          src="https://www.youtube.com/embed/aqz-KE-bpKQ"
+          allowfullscreen>
+        </iframe>
+        <h3>Weekend Vibes</h3>
+        <p>Enjoy good vibes and music to boost your mood.</p>
+        <a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" target="_blank" class="btn-outline">
+          Watch on YouTube
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="chill">
+    <div class="chill-banner">
+      <div>
+        <h2>Chill Corner</h2>
+        <p>
+          This section gives your website a unique mood. Use it for long mixes, study music, or relaxing background sounds that keep users on your site longer.
+        </p>
+        <a href="#videos" class="btn">Listen Now</a>
+      </div>
+      <div>
+        <iframe src="https://www.youtube.com/embed/5qap5aO4i9A" title="Chill mix" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Browse Categories</h2>
+        <p class="section-text">This card layout is inspired by playlist browsing and helps visitors find content quickly.</p>
+      </div>
+    </div>
+
+    <div class="category-grid">
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=80" alt="Afrobeats category">
+        <div class="card-content">
+          <h3>VibeStream</h3>
+          <p>Energetic hits, current favorites, and vibrant sounds from the Afrobeats scene.</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&w=900&q=80" alt="Chill category">
+        <div class="card-content">
+          <h3>Chill</h3>
+          <p>Soft mood, study-friendly tracks, and peaceful music for relaxed listening.</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=80" alt="Live performances">
+        <div class="card-content">
+          <h3>Live Shows</h3>
+          <p>Concert videos, live sessions, and performance-based entertainment content.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-header">
+      <div>
+<p>
+  VibeStream is a modern music and entertainment platform built for lovers of Afrobeats and chill vibes. 
+  Discover trending videos, explore relaxing sounds, and enjoy a clean streaming experience designed for simplicity and style.
+</p>      </div>
+    </div>
+
+    <div class="about-box">
+      <p>
+        VibeStream is a modern entertainment website concept created for users who enjoy Afrobeats, chill music, and video content in one clean digital space. The design focuses on simplicity, strong visuals, easy navigation, and an engaging user experience.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-text">Use this section for feedback, promotions, or business enquiries.</p>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+<p>&copy; 2026 VibeStream. All rights reserved.</p>
+</footer>
+</body>
+</html>
